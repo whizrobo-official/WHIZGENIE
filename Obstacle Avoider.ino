@@ -21,7 +21,7 @@ void loop() {
   Serial.print(distance);
   Serial.println(" cm");
 
-  if (distance < 30) {
+  if (distance > 0 && distance < 30) {
     moveBackward();
     delay(500);
     turnLeft();

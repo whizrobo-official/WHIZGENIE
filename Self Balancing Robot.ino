@@ -86,6 +86,10 @@ void loop() {
     // Lean backwards, slow down the rear motor
     motor2Speed += abs(error);
   }
+
+  // Clamp the final speeds after all balancing adjustments.
+  motor1Speed = constrain(motor1Speed, -255, 255);
+  motor2Speed = constrain(motor2Speed, -255, 255);
  
   // Apply direction from the signed PID output and PWM from its magnitude.
   analogWrite(motor1Input1, motor1Speed > 0 ? abs(motor1Speed) : 0);
