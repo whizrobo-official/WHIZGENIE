@@ -8,6 +8,9 @@ void setup() {
 
   Wire.begin();
   accelgyro.initialize();
+  if (!accelgyro.testConnection()) {
+    Serial.println("MPU6050 connection failed");
+  }
 }
 
 void loop() {

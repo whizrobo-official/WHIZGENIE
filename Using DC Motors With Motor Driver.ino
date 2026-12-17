@@ -79,5 +79,9 @@ void turnRight(int speed) {
 void stopMotors() {
   digitalWrite(enA, LOW);
   digitalWrite(enB, LOW);
+  digitalWrite(in1, LOW);
+  digitalWrite(in2, LOW);
+  digitalWrite(in3, LOW);
+  digitalWrite(in4, LOW);
 }
 

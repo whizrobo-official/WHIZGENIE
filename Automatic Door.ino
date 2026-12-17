@@ -36,7 +36,7 @@ void loop() {
   Serial.print(" cm");
 
   // Check if the distance is within the threshold for opening the door
-  if (distance < MAX_DISTANCE) {
+  if (distance > 0 && distance < MAX_DISTANCE) {
     // Set the servo to its open position
     servo.write(ANGLE_OPEN);
     delay(1000);
@@ -44,3 +44,4 @@ void loop() {
     // Set the servo to its closed position
     servo.write(ANGLE_CLOSED);
   }
+}

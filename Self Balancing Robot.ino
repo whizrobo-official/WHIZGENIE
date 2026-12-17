@@ -27,6 +27,7 @@ MPU6050 mpu;
 float error, lastError = 0;
 float P, I = 0, D;
 float pidOutput;
+int16_t ax, ay, az, gx, gy, gz;
 
 void setup() {
   // Set the motor control pins as outputs
@@ -74,8 +75,8 @@ void loop() {
   lastError = error;
  
   // Control the motors
-  int motor1Speed = pidOutput;
-  int motor2Speed = pidOutput;
+  int motor1Speed = constrain((int)pidOutput, -255, 255);
+  int motor2Speed = motor1Speed;
  
   // Check if the robot is leaning forwards or backwards
   if (error > 0) {
@@ -85,12 +86,16 @@ void loop() {
     // Lean backwards, slow down the rear motor
     motor2Speed += abs(error);
   }
+
+  // Clamp the final speeds after all balancing adjustments.
+  motor1Speed = constrain(motor1Speed, -255, 255);
+  motor2Speed = constrain(motor2Speed, -255, 255);
  
-  // Set the motor speeds
-  analogWrite(motor1Input1, motor1Speed);
-  analogWrite(motor1Input2, 0);
-  analogWrite(motor2Input1, motor2Speed);
-  analogWrite(motor2Input2, 0);
+  // Apply direction from the signed PID output and PWM from its magnitude.
+  analogWrite(motor1Input1, motor1Speed > 0 ? abs(motor1Speed) : 0);
+  analogWrite(motor1Input2, motor1Speed < 0 ? abs(motor1Speed) : 0);
+  analogWrite(motor2Input1, motor2Speed > 0 ? abs(motor2Speed) : 0);
+  analogWrite(motor2Input2, motor2Speed < 0 ? abs(motor2Speed) : 0);
  
   // Print the sensor and PID values to the serial monitor
   Serial.print("Angle: ");
@@ -122,7 +127,7 @@ Serial.print("PID Output: ");
 
 Serial.print(pidOutput);
 
-Serial.print("n");
+Serial.println();
 
 // Delay for 10 milliseconds
 

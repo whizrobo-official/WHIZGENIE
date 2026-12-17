@@ -21,7 +21,7 @@ void loop() {
   Serial.print(distance);
   Serial.println(" cm");
 
-  if (distance < 30) {
+  if (distance > 0 && distance < 30) {
     moveBackward();
     delay(500);
     turnLeft();
@@ -36,11 +36,11 @@ void moveForward() {
 }
 
 void moveBackward() {
-  servoMotor.write(servoPosition + 180);
+  servoMotor.write(constrain(servoPosition + 45, 0, 180));
   delay(100);
 }
 
 void turnLeft() {
-  servoMotor.write(servoPosition - 45);
+  servoMotor.write(constrain(servoPosition - 45, 0, 180));
   delay(100);
 }
