@@ -36,11 +36,11 @@ void moveForward() {
 }
 
 void moveBackward() {
-  servoMotor.write(servoPosition + 180);
+  servoMotor.write(constrain(servoPosition + 45, 0, 180));
   delay(100);
 }
 
 void turnLeft() {
-  servoMotor.write(servoPosition - 45);
+  servoMotor.write(constrain(servoPosition - 45, 0, 180));
   delay(100);
 }

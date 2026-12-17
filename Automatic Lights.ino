@@ -29,7 +29,7 @@ void loop() {
   Serial.print(" cm");
 
   // If the distance is 10cm or less, turn on the LED
-  if (distance <= 10) {
+  if (distance > 0 && distance <= 10) {
     digitalWrite(LED_PIN, HIGH);
   } else {
     digitalWrite(LED_PIN, LOW);
